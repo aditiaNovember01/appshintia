@@ -103,7 +103,7 @@ const PaymentScreen = ({ navigation, route }) => {
                     <View style={styles.divider} />
                     <View style={styles.row}>
                         <Text style={[styles.label, { fontWeight: 'bold', color: COLORS.primary }]}>Total Tagihan</Text>
-                        <Text style={[styles.value, { color: '#D32F2F', fontSize: 18 }]}>Rp {pesanan.layanan?.harga}</Text>
+                        <Text style={[styles.value, { color: '#D32F2F', fontSize: 18 }]}>Rp {(pesanan.layanan?.harga || 0).toLocaleString()}</Text>
                     </View>
                 </View>
 

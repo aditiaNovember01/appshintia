@@ -114,8 +114,12 @@ const CreateOrderScreen = ({ navigation }) => {
             const data = await response.json();
 
             if (response.ok) {
-                // Instead of Alert, show Custom Modal
-                setCreatedOrderData(data.data);
+                // Ensure the order data includes the full service info
+                const orderWithService = {
+                    ...data.data,
+                    layanan: selectedService // Attach the complete service data
+                };
+                setCreatedOrderData(orderWithService);
                 setShowSuccessModal(true);
             } else {
                 Alert.alert('Gagal', data.message || 'Gagal membuat pesanan.');

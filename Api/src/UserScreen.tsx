@@ -80,11 +80,8 @@ const UserScreen = ({ onLogout, navigation }: UserScreenProps) => {
                 {
                     text: "Logout",
                     onPress: async () => {
-                        await AsyncStorage.clear(); // Clear all data on logout
-                        navigation.reset({
-                            index: 0,
-                            routes: [{ name: 'Login' }],
-                        });
+                        // Call the onLogout callback which properly handles state management
+                        onLogout();
                     },
                     style: 'destructive'
                 }
